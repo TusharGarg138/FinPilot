@@ -1,139 +1,239 @@
-# FinPilot Simple: Personal Finance Health Analyzer
+# 💰 FinPilot – Personal Finance Health Analyzer
 
-FinPilot Simple is a local personal finance web app built with Flask, SQLite, HTML, CSS, and vanilla JavaScript.
+A full-stack personal finance web application that helps users evaluate their financial health, analyze monthly budgets, plan savings goals, and receive personalized financial recommendations.
 
-It does not use React, npm, Node.js, paid APIs, paid databases, paid AI models, real banking integrations, real financial data APIs, or payment gateways.
+Built with **Flask**, **SQLite**, **HTML**, **CSS**, and **Vanilla JavaScript**, FinPilot focuses on making personal finance simple through data-driven insights and an intuitive user interface.
 
-## Features
+---
 
-- Register and login
-- Financial Health Score calculator
-- Recommendation dashboard
-- Goal Planner
-- Monthly Budget Analyzer using the 50/30/20 rule
-- SQLite database stored locally
-- Clean responsive UI
+## ✨ Features
 
-## Setup
+- 🔐 Secure User Registration & Login
+- 📊 Financial Health Score Calculator
+- 💡 Personalized Financial Recommendations
+- 🎯 Savings Goal Planner
+- 💵 Budget Analyzer based on the **50/30/20 Rule**
+- 🗄️ Local SQLite Database
+- 📱 Responsive & Clean User Interface
 
-Open PowerShell or Command Prompt:
+---
 
-```powershell
-cd E:\FinPilot-Simple
+## 🛠 Tech Stack
+
+| Category | Technologies |
+|----------|--------------|
+| Backend | Flask (Python) |
+| Frontend | HTML, CSS, JavaScript |
+| Database | SQLite |
+| API | REST API |
+| Authentication | Password Hashing |
+
+---
+
+## 📂 Project Structure
+
+```
+FinPilot/
+│
+├── app.py
+├── requirements.txt
+├── database.db
+├── templates/
+├── static/
+├── routes/
+├── models/
+├── utils/
+└── README.md
+```
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone the Repository
+
+```bash
+git clone <repository-url>
+cd FinPilot
+```
+
+### 2. Create a Virtual Environment
+
+```bash
 python -m venv venv
+```
+
+### 3. Activate the Environment
+
+**Windows**
+
+```bash
 venv\Scripts\activate
+```
+
+**Linux / macOS**
+
+```bash
+source venv/bin/activate
+```
+
+### 4. Install Dependencies
+
+```bash
 pip install -r requirements.txt
+```
+
+### 5. Run the Application
+
+```bash
 python app.py
 ```
 
-Then open:
+Open your browser and visit:
 
-```text
+```
 http://127.0.0.1:5000
 ```
 
-If `python` is not recognized, install Python from:
+---
 
-```text
-https://www.python.org/downloads/
-```
+# 📊 Modules
 
-## Database Tables
+## 1️⃣ Financial Health Analyzer
 
-### users
+Calculates a comprehensive financial health score using:
+
+- Monthly Income
+- Expenses
+- Savings
+- Investments
+- Debt
+
+Outputs:
+
+- Financial Health Score
+- Savings Rate
+- Debt Ratio
+- Investment Ratio
+- Emergency Fund Analysis
+- Personalized Recommendations
+
+---
+
+## 2️⃣ Budget Analyzer
+
+Evaluates monthly spending using the popular **50/30/20 Budgeting Rule**.
+
+Provides:
+
+- Needs Analysis
+- Wants Analysis
+- Savings Analysis
+- Spending Comparison
+- Actionable Recommendations
+
+---
+
+## 3️⃣ Goal Planner
+
+Helps users determine whether a financial goal is achievable.
+
+Calculates:
+
+- Remaining Amount
+- Required Monthly Savings
+- Saving Gap
+- Goal Status
+- Suggestions to Reach the Goal
+
+---
+
+# 🗄 Database Schema
+
+### Users
 
 - id
 - name
 - email
 - password_hash
 
-### financial_profiles
+### Financial Profiles
 
-- id
-- user_id
-- monthly_income
-- monthly_expenses
+- income
+- expenses
 - savings
 - investments
 - debt
-- created_at
 
-### assessments
+### Assessments
 
-- id
-- user_id
-- savings_rate
-- expense_ratio
-- emergency_fund_months
-- debt_ratio
-- investment_ratio
-- financial_health_score
-- recommendation_text
-- created_at
+Stores calculated:
 
-### goals
+- Financial Score
+- Savings Rate
+- Debt Ratio
+- Emergency Fund
+- Recommendations
 
-- id
-- user_id
-- goal_name
-- target_amount
-- current_savings_for_goal
-- timeline_months
-- monthly_saving_capacity
-- remaining_amount
-- required_monthly_saving
-- saving_gap
-- status
-- recommendation
-- created_at
+### Goals
 
-### budget_analysis
+Stores:
 
-- id
-- user_id
-- monthly_income
-- needs_expense
-- wants_expense
-- savings_investments
-- ideal_needs
-- ideal_wants
-- ideal_savings
-- needs_difference
-- wants_difference
-- savings_difference
-- needs_status
-- wants_status
-- savings_status
-- recommendation
-- created_at
+- Target Amount
+- Current Savings
+- Timeline
+- Saving Gap
+- Goal Status
 
-## API Endpoints
+### Budget Analysis
 
-### Auth
+Stores:
 
-- `POST /api/register`
-- `POST /api/login`
-- `POST /api/logout`
-- `GET /api/me`
+- Needs
+- Wants
+- Savings
+- Budget Status
+- Recommendations
 
-### Financial Health
+---
 
-- `POST /api/profile`
-- `GET /api/latest`
+# 🔌 REST API Endpoints
 
-### Goal Planner
+## Authentication
 
-- `POST /api/goals`
-- `GET /api/goals/latest`
-- `GET /api/goals`
+```
+POST /api/register
+POST /api/login
+POST /api/logout
+GET  /api/me
+```
 
-### Budget Analyzer
+## Financial Health
 
-- `POST /api/budget`
-- `GET /api/budget/latest`
-- `GET /api/budget`
+```
+POST /api/profile
+GET  /api/latest
+```
 
-## Sample Goal Input
+## Goal Planner
+
+```
+POST /api/goals
+GET  /api/goals
+GET  /api/goals/latest
+```
+
+## Budget Analyzer
+
+```
+POST /api/budget
+GET  /api/budget
+GET  /api/budget/latest
+```
+
+---
+
+# 📥 Sample Goal Request
 
 ```json
 {
@@ -145,19 +245,20 @@ https://www.python.org/downloads/
 }
 ```
 
-## Sample Goal Output
+### Response
 
 ```json
 {
   "remaining_amount": 60000,
   "required_monthly_saving": 6000,
   "saving_gap": 1000,
-  "status": "Not Achievable Yet",
-  "recommendation": "You need to save Rs. 1000.00 more per month or increase your timeline."
+  "status": "Not Achievable Yet"
 }
 ```
 
-## Sample Budget Input
+---
+
+# 📥 Sample Budget Request
 
 ```json
 {
@@ -168,7 +269,7 @@ https://www.python.org/downloads/
 }
 ```
 
-## Sample Budget Output
+### Response
 
 ```json
 {
@@ -177,16 +278,57 @@ https://www.python.org/downloads/
   "ideal_savings": 10000,
   "needs_status": "Overspending",
   "wants_status": "Overspending",
-  "savings_status": "Needs Improvement",
-  "recommendation": "Reduce fixed expenses such as rent, utilities, subscriptions, or loan commitments. Reduce discretionary spending such as shopping, dining out, and entertainment. Increase monthly savings or investments toward the 20% target."
+  "savings_status": "Needs Improvement"
 }
 ```
 
-## Interview Explanation
+---
 
-FinPilot is intentionally simple and modular. Flask handles REST endpoints, SQLite stores local data, plain helper functions perform financial calculations, and the frontend calls APIs with `fetch`. The app is easy to explain because each feature follows the same flow:
+# 💡 How It Works
 
-1. Validate user input.
-2. Calculate rule-based metrics locally.
-3. Save the result in SQLite.
-4. Return JSON to update the dashboard.
+```
+User Input
+      │
+      ▼
+Flask REST API
+      │
+      ▼
+Financial Calculations
+      │
+      ▼
+SQLite Database
+      │
+      ▼
+Dashboard Results
+```
+
+Every module follows the same workflow:
+
+1. Validate user input
+2. Perform financial calculations
+3. Store results in SQLite
+4. Return JSON responses
+5. Update the dashboard
+
+---
+
+# 🎯 Learning Outcomes
+Through this project, I gained hands-on experience with:
+
+- Full-Stack Web Development
+- REST API Design
+- Flask Backend Development
+- SQLite Database Management
+- Authentication & Security
+- Financial Data Modeling
+- Clean UI Design
+
+---
+
+<img width="1194" height="912" alt="Screenshot 2026-07-20 233143" src="https://github.com/user-attachments/assets/4f717294-b011-4f7d-aef2-2315c79f5b97" />
+<img width="1202" height="856" alt="Screenshot 2026-07-20 233333" src="https://github.com/user-attachments/assets/93e6d1f7-e765-4893-b4c6-750d1854647d" />
+<img width="1563" height="744" alt="Screenshot 2026-07-20 232423" src="https://github.com/user-attachments/assets/48110d0e-397d-447b-9f5b-c96b2050e0dd" />
+<img width="1546" height="787" alt="Screenshot 2026-07-20 232907" src="https://github.com/user-attachments/assets/4a876982-4a03-4c4d-acdd-09dce59dce12" />
+
+
+## ⭐ If you found this project helpful, consider giving it a star!
