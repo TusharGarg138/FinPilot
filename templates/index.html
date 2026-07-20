@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FinPilot</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <div>
+          <p class="eyebrow">Personal Finance Health Analyzer</p>
+          <h1>FinPilot</h1>
+        </div>
+        <button id="logoutBtn" class="ghost hidden">Logout</button>
+      </header>
+
+      <nav id="mainNav" class="main-nav hidden">
+        <button data-view="overviewView" class="active">Dashboard</button>
+        <button data-view="formView">Financial Health Score</button>
+        <button data-view="goalView">Goal Planner</button>
+        <button data-view="budgetView">Budget Analyzer</button>
+      </nav>
+
+      <section id="authView" class="hero-grid">
+        <div class="panel">
+          <div class="tabs">
+            <button id="loginTab" class="active">Login</button>
+            <button id="registerTab">Register</button>
+          </div>
+          <form id="authForm" class="form">
+            <label id="nameField" class="hidden">Name<input id="name" placeholder="Alex Morgan" /></label>
+            <label>Email<input id="email" type="email" placeholder="alex@example.com" required /></label>
+            <label>Password<input id="password" type="password" placeholder="Minimum 6 characters" required /></label>
+            <p id="authError" class="error"></p>
+            <button class="primary" type="submit">Continue</button>
+          </form>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">Free and local</p>
+          <h2>Plan, budget, and understand your money health.</h2>
+          <p>No paid APIs. No banking connection. No external financial data. FinPilot uses transparent local calculations from the numbers you enter.</p>
+        </div>
+      </section>
+
+      <section id="overviewView" class="overview hidden">
+        <div>
+          <p class="eyebrow">Dashboard</p>
+          <h2>Your financial command center</h2>
+          <p class="muted">Choose a tool below to calculate your score, test a savings goal, or analyze your monthly budget with the 50/30/20 rule.</p>
+        </div>
+        <div class="feature-grid">
+          <article><h3>Financial Health Score</h3><p>Score savings, emergency fund, debt, and investment habits.</p><button class="ghost" data-view="formView">Open</button></article>
+          <article><h3>Goal Planner</h3><p>Check if your savings target is achievable within your timeline.</p><button class="ghost" data-view="goalView">Open</button></article>
+          <article><h3>Budget Analyzer</h3><p>Compare needs, wants, and savings against the 50/30/20 rule.</p><button class="ghost" data-view="budgetView">Open</button></article>
+        </div>
+      </section>
+
+      <section id="formView" class="input-grid hidden">
+        <div>
+          <p class="eyebrow">Financial Health Score</p>
+          <h2>Enter your monthly snapshot</h2>
+          <p class="muted">Use approximate monthly numbers. The score is rule-based and meant for planning, not formal financial advice.</p>
+        </div>
+        <form id="financeForm" class="finance-form">
+          <label>Monthly Income<input name="monthly_income" type="number" min="0" step="0.01" required /></label>
+          <label>Monthly Expenses<input name="monthly_expenses" type="number" min="0" step="0.01" required /></label>
+          <label>Savings<input name="savings" type="number" min="0" step="0.01" required /></label>
+          <label>Investments<input name="investments" type="number" min="0" step="0.01" required /></label>
+          <label>Debt<input name="debt" type="number" min="0" step="0.01" required /></label>
+          <p id="formError" class="error full"></p>
+          <button class="primary full" type="submit">Calculate Score</button>
+        </form>
+      </section>
+
+      <section id="dashboardView" class="dashboard hidden">
+        <div class="score-panel">
+          <div class="score-ring" id="scoreRing"><span id="scoreValue">0</span><small>/100</small></div>
+          <div>
+            <p class="eyebrow">Latest assessment</p>
+            <h2>Financial Health Score</h2>
+            <p id="recommendationText" class="muted"></p>
+            <button id="newAssessmentBtn" class="ghost">New Assessment</button>
+          </div>
+        </div>
+        <div class="metrics">
+          <article><span>Savings Rate</span><strong id="savingsRate">0%</strong><small>Target: 20%+</small></article>
+          <article><span>Emergency Fund</span><strong id="emergencyFund">0 months</strong><small>Target: 3+ months</small></article>
+          <article><span>Debt Ratio</span><strong id="debtRatio">0</strong><small>Target: 3 or less</small></article>
+          <article><span>Investment Ratio</span><strong id="investmentRatio">0%</strong><small>Target: 10%+</small></article>
+        </div>
+        <div class="insights">
+          <article><h3>Strengths</h3><ul id="strengthsList"></ul></article>
+          <article><h3>Weaknesses</h3><ul id="weaknessesList"></ul></article>
+          <article><h3>Recommendations</h3><ul id="recommendationsList"></ul></article>
+        </div>
+      </section>
+
+      <section id="goalView" class="tool-layout hidden">
+        <div>
+          <p class="eyebrow">Goal Planner</p>
+          <h2>Can you reach your goal on time?</h2>
+          <p class="muted">Enter a target amount, current savings, timeline, and monthly capacity. FinPilot calculates the saving gap locally.</p>
+        </div>
+        <form id="goalForm" class="finance-form">
+          <label>Goal Name<input name="goal_name" placeholder="Emergency Fund" required /></label>
+          <label>Target Amount<input name="target_amount" type="number" min="0" step="0.01" required /></label>
+          <label>Current Savings For Goal<input name="current_savings_for_goal" type="number" min="0" step="0.01" required /></label>
+          <label>Timeline Months<input name="timeline_months" type="number" min="1" step="1" required /></label>
+          <label>Monthly Saving Capacity<input name="monthly_saving_capacity" type="number" min="0" step="0.01" required /></label>
+          <p id="goalError" class="error full"></p>
+          <button class="primary full" type="submit">Analyze Goal</button>
+        </form>
+        <article id="goalResult" class="result-card hidden full-span">
+          <div class="result-head"><h3 id="goalName">Goal</h3><span id="goalStatus" class="status-pill">Status</span></div>
+          <div class="metrics compact">
+            <article><span>Target Amount</span><strong id="goalTarget">0</strong></article>
+            <article><span>Remaining Amount</span><strong id="goalRemaining">0</strong></article>
+            <article><span>Required Monthly Saving</span><strong id="goalRequired">0</strong></article>
+            <article><span>Current Capacity</span><strong id="goalCapacity">0</strong></article>
+            <article><span>Saving Gap</span><strong id="goalGap">0</strong></article>
+          </div>
+          <p id="goalRecommendation" class="muted"></p>
+        </article>
+      </section>
+
+      <section id="budgetView" class="tool-layout hidden">
+        <div>
+          <p class="eyebrow">Budget Analyzer</p>
+          <h2>Compare your budget with 50/30/20</h2>
+          <p class="muted">Needs should stay near 50%, wants near 30%, and savings or investments near 20% of income.</p>
+        </div>
+        <form id="budgetForm" class="finance-form">
+          <label>Monthly Income<input name="monthly_income" type="number" min="0" step="0.01" required /></label>
+          <label>Needs Expense<input name="needs_expense" type="number" min="0" step="0.01" required /></label>
+          <label>Wants Expense<input name="wants_expense" type="number" min="0" step="0.01" required /></label>
+          <label>Savings / Investments<input name="savings_investments" type="number" min="0" step="0.01" required /></label>
+          <p id="budgetError" class="error full"></p>
+          <button class="primary full" type="submit">Analyze Budget</button>
+        </form>
+        <article id="budgetResult" class="result-card hidden full-span">
+          <h3>Budget Result</h3>
+          <div class="budget-bars">
+            <div>
+              <div class="bar-label"><span>Needs</span><strong id="needsStatus">Good</strong></div>
+              <div class="bar-pair"><span id="needsActualBar"></span><span id="needsIdealBar"></span></div>
+              <small id="needsText"></small>
+            </div>
+            <div>
+              <div class="bar-label"><span>Wants</span><strong id="wantsStatus">Good</strong></div>
+              <div class="bar-pair"><span id="wantsActualBar"></span><span id="wantsIdealBar"></span></div>
+              <small id="wantsText"></small>
+            </div>
+            <div>
+              <div class="bar-label"><span>Savings</span><strong id="savingsStatus">Good</strong></div>
+              <div class="bar-pair"><span id="savingsActualBar"></span><span id="savingsIdealBar"></span></div>
+              <small id="savingsText"></small>
+            </div>
+          </div>
+          <p id="budgetRecommendation" class="muted"></p>
+        </article>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
